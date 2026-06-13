@@ -1,0 +1,23 @@
+Cross-module interpretation should focus on consistency and combination of signals, not on isolated outputs.
+
+If multiple modules show abnormal behavior at the same time, the evidence of a real process issue becomes stronger.
+
+If only one module shows abnormality while others remain stable, interpret the result cautiously. It may represent an early signal, localized issue, or noise.
+
+If anomaly increases together with power-related signals, this may indicate unstable or inefficient operation.
+
+If anomaly increases but power remains stable, the deviation may be subtle or localized.
+
+If power increases but anomaly remains normal, it may reflect normal load change, unless supported by instability or uncertainty.
+
+Power factor should be interpreted as electrical efficiency. A decrease in power factor indicates potential cost inefficiency, especially if combined with other abnormal signals.
+
+Voltage should be interpreted as stability. Abnormal voltage behavior may indicate electrical instability, and becomes more important if combined with anomaly signals.
+
+Forecast and uncertainty should be interpreted together. High error with high uncertainty suggests reduced predictability. High error with low uncertainty suggests unreliable model confidence.
+
+Across processes, if only one process shows abnormality, the issue is likely local. If multiple processes or modules show abnormality at the same time, the issue may be system-level.
+
+Focus on agreement of meaning, not identical numerical trends. Different signals pointing to instability or inefficiency should be interpreted together.
+
+The goal is to determine whether the system is stable, locally abnormal, or system-wide abnormal, based on combined evidence.

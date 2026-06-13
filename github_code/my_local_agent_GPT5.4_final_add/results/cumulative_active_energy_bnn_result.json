@@ -1,0 +1,109 @@
+{
+  "module_name": "cumulative_active_energy_bnn",
+  "target": "cumulative_active_energy",
+  "source_csv": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\딥러닝_제조_MES_공유\\data_1month.csv",
+  "used_column": "Digital(유효전력량계 (0.1kwh))",
+  "saved_at": "2026-03-25 15:40:02",
+  "data_info": {
+    "num_total": 1485,
+    "num_train": 891,
+    "num_cal": 297,
+    "num_test": 297
+  },
+  "prediction_summary": {
+    "test_mean_pred": 1404.7221100161773,
+    "test_min_pred": 1337.0548095703125,
+    "test_max_pred": 1458.7891845703125,
+    "test_mean_obs": 1404.7831649831649,
+    "mcbn_95_lower_mean": 1403.421776871087,
+    "mcbn_95_upper_mean": 1406.039317111134,
+    "mcbn_50_lower_mean": 1404.2609050506694,
+    "mcbn_50_upper_mean": 1405.1814433396464,
+    "cubn_95_lower_mean": 1403.4507721255527,
+    "cubn_95_upper_mean": 1405.9934479068022,
+    "q_hat": 1.271337890625091
+  },
+  "performance_metrics": {
+    "logscore": -1.1523820437766887,
+    "nll": 1.1523820437766887,
+    "crps": 0.4153023276500042,
+    "coverage_mcbn_95": 91.24579124579124,
+    "piw_mcbn_95": 2.617540240046956,
+    "coverage_mcbn_50": 48.821548821548824,
+    "piw_mcbn_50": 0.9205382889770097,
+    "coverage_cubn_95": 90.9090909090909,
+    "piw_cubn_95": 2.542675781250182
+  },
+  "indicator_summary": {
+    "risk_level": "Normal",
+    "current_state": "energy trend is increasing with improving prediction error",
+    "trend": "increasing",
+    "error_trend": "improving",
+    "persistence_level": "medium",
+    "uncertainty_level": "low"
+  },
+  "evidence": {
+    "recent_vs_overall": {
+      "recent_mean_obs": 1448.18,
+      "overall_mean_obs": 1404.7831649831649,
+      "recent_mean_pred": 1448.2980875651042,
+      "overall_mean_pred": 1404.7221100161773,
+      "recent_vs_base_obs_delta_pct": 3.901815700523407,
+      "recent_vs_base_pred_delta_pct": 3.9182215627359547,
+      "recent_vs_base_error_delta_pct": -19.552318072732906,
+      "recent_vs_base_uncertainty_delta_pct": 2.0290452458452486
+    },
+    "error_summary": {
+      "mae_mean": 0.5673498494055276,
+      "mae_recent": 0.4751896158854682,
+      "max_abs_error": 2.04345703125,
+      "p95_abs_error": 1.4146728515624991
+    },
+    "uncertainty_summary": {
+      "mcbn_width95_mean": 2.617540240046956,
+      "mcbn_width50_mean": 0.9205382889770097,
+      "cubn_width95_mean": 2.542675781250182,
+      "mcbn_width95_recent_mean": 2.6597487894694156
+    },
+    "forecast_behavior_test_obs": {
+      "mean_increment_test_obs": 0.40979729729729714,
+      "std_increment_test_obs": 0.6518725310591423
+    }
+  },
+  "top_abnormal_intervals": [
+    {
+      "start_time": "2023-01-09T11:20:00.000000000",
+      "end_time": "2023-01-09T12:00:00.000000000",
+      "length": 3,
+      "mean_score": 2.0387788607610617,
+      "max_score": 2.253633446878221
+    },
+    {
+      "start_time": "2023-01-10T09:20:00.000000000",
+      "end_time": "2023-01-10T10:00:00.000000000",
+      "length": 3,
+      "mean_score": 1.9898897932612964,
+      "max_score": 2.2535651342547296
+    },
+    {
+      "start_time": "2023-01-13T09:00:00.000000000",
+      "end_time": "2023-01-13T09:40:00.000000000",
+      "length": 3,
+      "mean_score": 1.8874663998688135,
+      "max_score": 1.9352624653937784
+    }
+  ],
+  "llm_evidence_packet": {
+    "key_findings": [
+      "Recent observed cumulative energy is increasing relative to earlier test period.",
+      "Prediction error trend is improving.",
+      "Average 95% uncertainty width is 2.6175.",
+      "Risk level is classified as Normal."
+    ],
+    "operational_meaning": [
+      "Use this module mainly for load/consumption trend and predictability assessment.",
+      "Higher error together with wider uncertainty suggests reduced predictability of cumulative energy behavior.",
+      "A sustained upward trend may support energy management attention, especially near cost thresholds."
+    ]
+  }
+}

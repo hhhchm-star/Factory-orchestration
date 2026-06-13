@@ -1,0 +1,1024 @@
+{
+  "tool_name": "generate_cost_aware_rescheduling_plan",
+  "status": "success",
+  "calculation_scope": "target_cost_rescheduling_with_current_date",
+  "tariff_assumption": "산업용 전력(을), 고압A, 선택Ⅰ",
+  "target_cost_KRW": 40000.0,
+  "projected_total_cost_without_intervention_KRW": 45729.43,
+  "original_projected_total_cost_KRW": 45729.43,
+  "original_total_energy_kWh": 675.1,
+  "fixed_past_cost_KRW": 26257.38,
+  "remaining_budget_for_adjustable_future_KRW": 13742.62,
+  "effective_future_budget_KRW": 13742.62,
+  "adjustable_future_original_cost_KRW": 19472.05,
+  "required_future_reduction_KRW": 5729.43,
+  "required_reduction_KRW": 5729.43,
+  "required_reduction_basis": "required_future_reduction = max(0, adjustable_future_original_cost - max(0, target_cost - fixed_past_cost))",
+  "analysis_period": {
+    "first_timestamp": "2026-04-01 00:20:00",
+    "last_timestamp": "2026-05-01 23:40:00"
+  },
+  "current_date_assumption": {
+    "current_date": "2026-04-23 00:00:00",
+    "interpretation": "Intervals before current_date are fixed past operations; intervals on or after current_date are adjustable future operations.",
+    "status_note": "past intervals before current_date are fixed; intervals on/after current_date are adjustable."
+  },
+  "future_budgeting_logic": {
+    "fixed_past_cost_is_not_adjustable": true,
+    "future_budget_formula": "remaining_budget_for_adjustable_future = target_cost_KRW - fixed_past_cost_KRW",
+    "decision_rule": "Do not try to reduce the already fixed past cost. Schedule only future work so that fixed_past_cost + adjusted_future_cost <= target_cost.",
+    "remaining_budget_for_adjustable_future_KRW": 13742.62,
+    "effective_future_budget_KRW": 13742.62,
+    "adjustable_future_original_cost_KRW": 19472.05,
+    "required_future_reduction_KRW": 5729.43,
+    "fixed_past_already_exceeds_target": false
+  },
+  "billing_status_split": {
+    "fixed_past_period": {
+      "start": "2026-04-01 00:20:00",
+      "end_before": "2026-04-23 00:00:00"
+    },
+    "adjustable_future_period": {
+      "start": "2026-04-23 00:00:00",
+      "end": "2026-05-01 23:40:00"
+    },
+    "fixed_past_cost_KRW": 26257.38,
+    "adjustable_future_original_cost_KRW": 19472.05,
+    "fixed_past_energy_kWh": 390.9,
+    "adjustable_future_energy_kWh": 284.2,
+    "fixed_past_interval_count": 1582,
+    "adjustable_future_interval_count": 633
+  },
+  "original_energy_by_load_period_kWh": {
+    "off_peak": 95.0,
+    "mid_load": 353.7,
+    "peak_load": 226.4
+  },
+  "original_cost_by_load_period_KRW": {
+    "off_peak": 5548.0,
+    "mid_load": 22318.47,
+    "peak_load": 17862.96
+  },
+  "adjustable_future_energy_by_load_period_kWh": {
+    "off_peak": 38.3,
+    "mid_load": 137.1,
+    "peak_load": 108.8
+  },
+  "adjustable_future_cost_by_load_period_KRW": {
+    "off_peak": 2236.72,
+    "mid_load": 8651.01,
+    "peak_load": 8584.32
+  },
+  "strategy_A_urgent_jobs_within_billing_period": {
+    "description": "For urgent jobs, do not move work to next month. Shift adjustable future peak-load intervals to off-peak periods first; if insufficient, also shift future mid-load intervals to off-peak periods.",
+    "peak_to_off_peak": {
+      "selected_interval_count": 89,
+      "moved_energy_kWh": 108.8,
+      "moved_duration_hours": 29.67,
+      "estimated_saving_KRW": 2230.4,
+      "first_selected_timestamp": "2026-04-23 11:20:00",
+      "last_selected_timestamp": "2026-04-30 16:40:00"
+    },
+    "mid_to_off_peak_added_if_needed": {
+      "selected_interval_count": 93,
+      "moved_energy_kWh": 137.1,
+      "moved_duration_hours": 31.0,
+      "estimated_saving_KRW": 644.37,
+      "first_selected_timestamp": "2026-04-23 09:00:00",
+      "last_selected_timestamp": "2026-04-30 19:00:00"
+    },
+    "total_shifted_energy_kWh": 245.9,
+    "total_shifted_duration_hours": 60.67,
+    "estimated_reduction_KRW": 2874.77,
+    "estimated_new_total_cost_KRW": 42854.66,
+    "remaining_gap_to_target_KRW": 2854.66,
+    "target_met": false
+  },
+  "strategy_B_non_urgent_jobs_next_billing_deferral": {
+    "description": "For non-urgent jobs, defer the latest adjustable future intervals to the next billing period. This reduces current-period energy charge but does not eliminate energy consumption.",
+    "deferral_summary": {
+      "selected_interval_count": 62,
+      "moved_energy_kWh": 84.6,
+      "moved_duration_hours": 20.67,
+      "estimated_saving_KRW": 5797.55,
+      "first_selected_timestamp": "2026-04-29 10:00:00",
+      "last_selected_timestamp": "2026-04-30 19:00:00"
+    },
+    "estimated_current_period_reduction_KRW": 5797.55,
+    "estimated_new_total_cost_KRW": 39931.88,
+    "remaining_gap_to_target_KRW": 0.0,
+    "target_met": true,
+    "warning": "Deferral is a billing-period load management strategy, not an energy-saving strategy."
+  },
+  "strategy_C_hybrid_if_needed": {
+    "description": "Apply within-period shifting for urgent-adjustable work first, then defer selected remaining non-urgent future intervals only if needed.",
+    "urgent_shift_reduction_KRW": 2874.77,
+    "additional_deferral_summary": {
+      "selected_interval_count": 36,
+      "moved_energy_kWh": 48.9,
+      "moved_duration_hours": 12.0,
+      "estimated_saving_KRW": 2855.76,
+      "first_selected_timestamp": "2026-04-29 17:40:00",
+      "last_selected_timestamp": "2026-04-30 19:00:00"
+    },
+    "additional_deferral_reduction_KRW": 2855.76,
+    "deferred_from_initial_off_peak_shift": {
+      "selected_interval_count": 36,
+      "moved_energy_kWh": 48.9,
+      "moved_duration_hours": 12.0,
+      "estimated_saving_KRW": 2855.76,
+      "first_selected_timestamp": "2026-04-29 17:40:00",
+      "last_selected_timestamp": "2026-04-30 19:00:00"
+    },
+    "split_consistency_check": {
+      "initial_shift_candidate_duration_hours": 60.67,
+      "final_off_peak_duration_hours": 48.67,
+      "deferred_from_shift_duration_hours": 12.0,
+      "duration_balance_error_hours": 0.0,
+      "initial_shift_candidate_energy_kWh": 245.9,
+      "final_off_peak_energy_kWh": 197.0,
+      "deferred_from_shift_energy_kWh": 48.9,
+      "energy_balance_error_kWh": 0.0
+    },
+    "final_off_peak_shift_after_deferral": {
+      "moved_duration_hours": 48.67,
+      "moved_energy_kWh": 197.0,
+      "interpretation": "These are the initially shifted peak/mid-load intervals that remain scheduled in off-peak after removing intervals deferred to the next billing period."
+    },
+    "estimated_total_reduction_KRW": 5730.53,
+    "estimated_new_total_cost_KRW": 39998.9,
+    "remaining_gap_to_target_KRW": 0.0,
+    "target_met": true
+  },
+  "final_recommendation_summary": {
+    "target_met_by_urgent_within_period_shift": false,
+    "target_met_by_non_urgent_deferral": true,
+    "target_met_by_hybrid_strategy": true,
+    "recommended_action": "Within-period time shifting alone is insufficient. For non-urgent jobs, defer the latest future intervals to the next billing period to meet the target.",
+    "decision_rule": "Urgent due date -> Strategy A. Non-urgent due date -> Strategy B. Mixed due dates -> Strategy C."
+  },
+  "selected_urgent_shift_preview_first_12": [
+    {
+      "timestamp": "2026-04-30 16:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.1,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 2.05
+    },
+    {
+      "timestamp": "2026-04-30 16:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.1,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 2.05
+    },
+    {
+      "timestamp": "2026-04-30 16:00:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.8,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 16.4
+    },
+    {
+      "timestamp": "2026-04-30 15:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.5,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 30.75
+    },
+    {
+      "timestamp": "2026-04-30 15:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 32.8
+    },
+    {
+      "timestamp": "2026-04-30 15:00:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 32.8
+    },
+    {
+      "timestamp": "2026-04-30 14:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 32.8
+    },
+    {
+      "timestamp": "2026-04-30 14:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 32.8
+    },
+    {
+      "timestamp": "2026-04-30 14:00:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 32.8
+    },
+    {
+      "timestamp": "2026-04-30 13:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 32.8
+    },
+    {
+      "timestamp": "2026-04-30 13:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 34.85
+    },
+    {
+      "timestamp": "2026-04-30 13:00:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.2,
+      "tariff_rate": 78.9,
+      "destination_load_period": "off_peak",
+      "destination_rate": 58.4,
+      "saving_KRW": 24.6
+    }
+  ],
+  "selected_deferral_preview_first_12": [
+    {
+      "timestamp": "2026-04-30 19:00:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.2,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 75.72
+    },
+    {
+      "timestamp": "2026-04-30 18:40:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 18:20:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 18:00:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 100.96
+    },
+    {
+      "timestamp": "2026-04-30 17:40:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 17:20:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 17:00:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.5,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 94.65
+    },
+    {
+      "timestamp": "2026-04-30 16:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.1,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 7.89
+    },
+    {
+      "timestamp": "2026-04-30 16:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.1,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 7.89
+    },
+    {
+      "timestamp": "2026-04-30 16:00:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.8,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 63.12
+    },
+    {
+      "timestamp": "2026-04-30 15:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.5,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 118.35
+    },
+    {
+      "timestamp": "2026-04-30 15:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 126.24
+    }
+  ],
+  "selected_hybrid_deferral_preview_first_12": [
+    {
+      "timestamp": "2026-04-30 19:00:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.2,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 75.72
+    },
+    {
+      "timestamp": "2026-04-30 18:40:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 18:20:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 18:00:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 100.96
+    },
+    {
+      "timestamp": "2026-04-30 17:40:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 17:20:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.7,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 107.27
+    },
+    {
+      "timestamp": "2026-04-30 17:00:00",
+      "load_period": "mid_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.5,
+      "tariff_rate": 63.1,
+      "deferred_current_period_cost_reduction_KRW": 94.65
+    },
+    {
+      "timestamp": "2026-04-30 16:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.1,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 7.89
+    },
+    {
+      "timestamp": "2026-04-30 16:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.1,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 7.89
+    },
+    {
+      "timestamp": "2026-04-30 16:00:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 0.8,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 63.12
+    },
+    {
+      "timestamp": "2026-04-30 15:40:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.5,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 118.35
+    },
+    {
+      "timestamp": "2026-04-30 15:20:00",
+      "load_period": "peak_load",
+      "season": "spring_fall",
+      "interval_energy_kWh": 1.6,
+      "tariff_rate": 78.9,
+      "deferred_current_period_cost_reduction_KRW": 126.24
+    }
+  ],
+  "data_quality": {
+    "status": "success",
+    "data_path": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\시간대별 요금 비교\\DS_1 month_raw.csv",
+    "detected_columns": {
+      "timestamp_col": "시간",
+      "cumulative_energy_col": "undefined(유효전력량계 (0.1kwh))",
+      "energy_unit_multiplier_applied": 1.0
+    },
+    "negative_diff_count_treated_as_reset_or_invalid": 2,
+    "estimated_interval_hours": 0.3333333333333333,
+    "first_timestamp": "2026-04-01 00:20:00",
+    "last_timestamp": "2026-05-01 23:40:00"
+  },
+  "direct_scheduling_recommendation": {
+    "final_operation_instruction_kr": "최종 운영안: 오늘 이후 급한 작업은 최대부하 29.67시간/108.80 kWh와 중간부하 31.00시간/137.10 kWh, 총 60.67시간/245.90 kWh를 경부하(23:00~09:00)로 옮기세요. 이것만으로는 예상 총액이 42,854.66원이라 목표보다 2,854.66원 높습니다. 따라서 최종적으로 이번 검침기간 안에서는 경부하 작업 48.67시간/197.00 kWh만 수행하고, 비긴급 월말 작업 12.00시간/48.90 kWh는 다음 검침기간으로 이연하세요. 최종 예상 총액은 39,998.90원입니다.",
+    "off_peak_only_conclusion_kr": "경부하 이동만으로는 부족합니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 목표보다 2,854.66원 높습니다.",
+    "additional_deferral_instruction_kr": "추가로 비긴급 월말 작업 12.00시간/48.90 kWh를 다음 검침기간으로 이연해야 합니다.",
+    "answer_first_summary_kr": [
+      "결론: 오늘 이후 최대부하와 중간부하 작업을 모두 경부하로 옮겨도 목표 40,000원 이하 달성은 안 됩니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 아직 2,854.66원이 부족합니다. 따라서 경부하 이동에 더해 비긴급 작업 일부를 다음 검침기간으로 이연해야 합니다.",
+      "1차로 오늘 이후 최대부하 작업 29.67시간/108.80 kWh를 경부하로 옮기고, 추가로 중간부하 작업 31.00시간/137.10 kWh를 경부하로 옮기세요. 즉, 총 60.67시간/245.90 kWh를 경부하 시간대(23:00~09:00)로 재배치합니다. 이때 절감액은 약 2,874.77원이고, 예상 총액은 42,854.66원입니다.",
+      "추천 최종안은 혼합 전략입니다. 오늘 이후 작업 중 최종적으로 경부하에서 수행할 작업은 48.67시간/197.00 kWh입니다. 그리고 목표 금액을 맞추기 위해 비긴급 월말 작업 12.00시간/48.90 kWh를 다음 검침기간으로 이연하세요. 즉, 최종 스케줄은 '경부하 수행 48.67시간 + 다음달 이연 12.00시간'입니다. 이 혼합 전략의 예상 총액은 39,998.90원이며, 목표 40,000원에는 도달합니다.",
+      "경부하 이동 없이 비긴급 작업 이연만으로 맞추려면, 오늘 이후 가장 늦은 작업부터 20.67시간/84.60 kWh를 다음 검침기간으로 넘기세요. 이 경우 현재 검침기간에서 약 5,797.55원이 빠지고, 예상 총액은 39,931.88원입니다."
+    ],
+    "clear_conclusion_kr": "결론: 오늘 이후 최대부하와 중간부하 작업을 모두 경부하로 옮겨도 목표 40,000원 이하 달성은 안 됩니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 아직 2,854.66원이 부족합니다. 따라서 경부하 이동에 더해 비긴급 작업 일부를 다음 검침기간으로 이연해야 합니다.",
+    "main_message": "Use current_date as the decision boundary. Past cost is fixed; only future intervals are adjustable. The answer must clearly state whether off-peak shifting alone is enough. Then provide the final split as exact hours/kWh: (1) how much work remains scheduled in off-peak within the current billing period after deferral, and (2) how much non-urgent work is deferred to the next billing period.",
+    "urgent_jobs_action": {
+      "action_sentence_kr": "1차로 오늘 이후 최대부하 작업 29.67시간/108.80 kWh를 경부하로 옮기고, 추가로 중간부하 작업 31.00시간/137.10 kWh를 경부하로 옮기세요. 즉, 총 60.67시간/245.90 kWh를 경부하 시간대(23:00~09:00)로 재배치합니다. 이때 절감액은 약 2,874.77원이고, 예상 총액은 42,854.66원입니다.",
+      "instruction": "For urgent jobs, keep production within the current billing period and move selected future peak-load intervals to off-peak periods first. If the target is still not met, also move selected future mid-load intervals to off-peak periods.",
+      "total_shifted_duration_hours": 60.67,
+      "total_shifted_energy_kWh": 245.9,
+      "estimated_reduction_KRW": 2874.77,
+      "estimated_new_total_cost_KRW": 42854.66,
+      "remaining_gap_to_target_KRW": 2854.66,
+      "target_met": false,
+      "off_peak_shifting_alone_is_enough": false,
+      "clear_conclusion_kr": "결론: 오늘 이후 최대부하와 중간부하 작업을 모두 경부하로 옮겨도 목표 40,000원 이하 달성은 안 됩니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 아직 2,854.66원이 부족합니다. 따라서 경부하 이동에 더해 비긴급 작업 일부를 다음 검침기간으로 이연해야 합니다.",
+      "peak_to_off_peak": {
+        "selected_interval_count": 89,
+        "moved_energy_kWh": 108.8,
+        "moved_duration_hours": 29.67,
+        "estimated_saving_KRW": 2230.4,
+        "first_selected_timestamp": "2026-04-23 11:20:00",
+        "last_selected_timestamp": "2026-04-30 16:40:00"
+      },
+      "mid_to_off_peak_added_if_needed": {
+        "selected_interval_count": 93,
+        "moved_energy_kWh": 137.1,
+        "moved_duration_hours": 31.0,
+        "estimated_saving_KRW": 644.37,
+        "first_selected_timestamp": "2026-04-23 09:00:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      }
+    },
+    "non_urgent_jobs_action": {
+      "action_sentence_kr": "경부하 이동 없이 비긴급 작업 이연만으로 맞추려면, 오늘 이후 가장 늦은 작업부터 20.67시간/84.60 kWh를 다음 검침기간으로 넘기세요. 이 경우 현재 검침기간에서 약 5,797.55원이 빠지고, 예상 총액은 39,931.88원입니다.",
+      "instruction": "For non-urgent jobs, defer the latest selected future intervals to the next billing period until the current billing-period cost is below the target.",
+      "deferral_summary": {
+        "selected_interval_count": 62,
+        "moved_energy_kWh": 84.6,
+        "moved_duration_hours": 20.67,
+        "estimated_saving_KRW": 5797.55,
+        "first_selected_timestamp": "2026-04-29 10:00:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      },
+      "estimated_current_period_reduction_KRW": 5797.55,
+      "estimated_new_total_cost_KRW": 39931.88,
+      "remaining_gap_to_target_KRW": 0.0,
+      "target_met": true
+    },
+    "hybrid_action": {
+      "action_sentence_kr": "추천 최종안은 혼합 전략입니다. 오늘 이후 작업 중 최종적으로 경부하에서 수행할 작업은 48.67시간/197.00 kWh입니다. 그리고 목표 금액을 맞추기 위해 비긴급 월말 작업 12.00시간/48.90 kWh를 다음 검침기간으로 이연하세요. 즉, 최종 스케줄은 '경부하 수행 48.67시간 + 다음달 이연 12.00시간'입니다. 이 혼합 전략의 예상 총액은 39,998.90원이며, 목표 40,000원에는 도달합니다.",
+      "instruction": "For mixed urgency, first apply within-period off-peak shifting for urgent work, then defer only the remaining non-urgent intervals required to meet the target.",
+      "urgent_shift_reduction_KRW": 2874.77,
+      "final_off_peak_shift_after_deferral": {
+        "moved_duration_hours": 48.67,
+        "moved_energy_kWh": 197.0,
+        "interpretation": "These are the initially shifted peak/mid-load intervals that remain scheduled in off-peak after removing intervals deferred to the next billing period."
+      },
+      "additional_deferral_summary": {
+        "selected_interval_count": 36,
+        "moved_energy_kWh": 48.9,
+        "moved_duration_hours": 12.0,
+        "estimated_saving_KRW": 2855.76,
+        "first_selected_timestamp": "2026-04-29 17:40:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      },
+      "additional_deferral_reduction_KRW": 2855.76,
+      "estimated_total_reduction_KRW": 5730.53,
+      "estimated_new_total_cost_KRW": 39998.9,
+      "remaining_gap_to_target_KRW": 0.0,
+      "target_met": true
+    }
+  },
+  "concise_tool_summary_for_llm": {
+    "status": "success",
+    "calculation_scope": "target_cost_rescheduling_with_current_date",
+    "target_cost_KRW": 40000.0,
+    "original_projected_total_cost_KRW": 45729.43,
+    "required_reduction_KRW": 5729.43,
+    "analysis_period": {
+      "first_timestamp": "2026-04-01 00:20:00",
+      "last_timestamp": "2026-05-01 23:40:00"
+    },
+    "current_date_assumption": {
+      "current_date": "2026-04-23 00:00:00",
+      "interpretation": "Intervals before current_date are fixed past operations; intervals on or after current_date are adjustable future operations.",
+      "status_note": "past intervals before current_date are fixed; intervals on/after current_date are adjustable."
+    },
+    "future_budgeting_logic": {
+      "fixed_past_cost_is_not_adjustable": true,
+      "future_budget_formula": "remaining_budget_for_adjustable_future = target_cost_KRW - fixed_past_cost_KRW",
+      "decision_rule": "Do not try to reduce the already fixed past cost. Schedule only future work so that fixed_past_cost + adjusted_future_cost <= target_cost.",
+      "remaining_budget_for_adjustable_future_KRW": 13742.62,
+      "effective_future_budget_KRW": 13742.62,
+      "adjustable_future_original_cost_KRW": 19472.05,
+      "required_future_reduction_KRW": 5729.43,
+      "fixed_past_already_exceeds_target": false
+    },
+    "billing_status_split": {
+      "fixed_past_period": {
+        "start": "2026-04-01 00:20:00",
+        "end_before": "2026-04-23 00:00:00"
+      },
+      "adjustable_future_period": {
+        "start": "2026-04-23 00:00:00",
+        "end": "2026-05-01 23:40:00"
+      },
+      "fixed_past_cost_KRW": 26257.38,
+      "adjustable_future_original_cost_KRW": 19472.05,
+      "fixed_past_energy_kWh": 390.9,
+      "adjustable_future_energy_kWh": 284.2,
+      "fixed_past_interval_count": 1582,
+      "adjustable_future_interval_count": 633
+    },
+    "direct_scheduling_recommendation": {
+      "final_operation_instruction_kr": "최종 운영안: 오늘 이후 급한 작업은 최대부하 29.67시간/108.80 kWh와 중간부하 31.00시간/137.10 kWh, 총 60.67시간/245.90 kWh를 경부하(23:00~09:00)로 옮기세요. 이것만으로는 예상 총액이 42,854.66원이라 목표보다 2,854.66원 높습니다. 따라서 최종적으로 이번 검침기간 안에서는 경부하 작업 48.67시간/197.00 kWh만 수행하고, 비긴급 월말 작업 12.00시간/48.90 kWh는 다음 검침기간으로 이연하세요. 최종 예상 총액은 39,998.90원입니다.",
+      "off_peak_only_conclusion_kr": "경부하 이동만으로는 부족합니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 목표보다 2,854.66원 높습니다.",
+      "additional_deferral_instruction_kr": "추가로 비긴급 월말 작업 12.00시간/48.90 kWh를 다음 검침기간으로 이연해야 합니다.",
+      "answer_first_summary_kr": [
+        "결론: 오늘 이후 최대부하와 중간부하 작업을 모두 경부하로 옮겨도 목표 40,000원 이하 달성은 안 됩니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 아직 2,854.66원이 부족합니다. 따라서 경부하 이동에 더해 비긴급 작업 일부를 다음 검침기간으로 이연해야 합니다.",
+        "1차로 오늘 이후 최대부하 작업 29.67시간/108.80 kWh를 경부하로 옮기고, 추가로 중간부하 작업 31.00시간/137.10 kWh를 경부하로 옮기세요. 즉, 총 60.67시간/245.90 kWh를 경부하 시간대(23:00~09:00)로 재배치합니다. 이때 절감액은 약 2,874.77원이고, 예상 총액은 42,854.66원입니다.",
+        "추천 최종안은 혼합 전략입니다. 오늘 이후 작업 중 최종적으로 경부하에서 수행할 작업은 48.67시간/197.00 kWh입니다. 그리고 목표 금액을 맞추기 위해 비긴급 월말 작업 12.00시간/48.90 kWh를 다음 검침기간으로 이연하세요. 즉, 최종 스케줄은 '경부하 수행 48.67시간 + 다음달 이연 12.00시간'입니다. 이 혼합 전략의 예상 총액은 39,998.90원이며, 목표 40,000원에는 도달합니다.",
+        "경부하 이동 없이 비긴급 작업 이연만으로 맞추려면, 오늘 이후 가장 늦은 작업부터 20.67시간/84.60 kWh를 다음 검침기간으로 넘기세요. 이 경우 현재 검침기간에서 약 5,797.55원이 빠지고, 예상 총액은 39,931.88원입니다."
+      ],
+      "clear_conclusion_kr": "결론: 오늘 이후 최대부하와 중간부하 작업을 모두 경부하로 옮겨도 목표 40,000원 이하 달성은 안 됩니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 아직 2,854.66원이 부족합니다. 따라서 경부하 이동에 더해 비긴급 작업 일부를 다음 검침기간으로 이연해야 합니다.",
+      "main_message": "Use current_date as the decision boundary. Past cost is fixed; only future intervals are adjustable. The answer must clearly state whether off-peak shifting alone is enough. Then provide the final split as exact hours/kWh: (1) how much work remains scheduled in off-peak within the current billing period after deferral, and (2) how much non-urgent work is deferred to the next billing period.",
+      "urgent_jobs_action": {
+        "action_sentence_kr": "1차로 오늘 이후 최대부하 작업 29.67시간/108.80 kWh를 경부하로 옮기고, 추가로 중간부하 작업 31.00시간/137.10 kWh를 경부하로 옮기세요. 즉, 총 60.67시간/245.90 kWh를 경부하 시간대(23:00~09:00)로 재배치합니다. 이때 절감액은 약 2,874.77원이고, 예상 총액은 42,854.66원입니다.",
+        "instruction": "For urgent jobs, keep production within the current billing period and move selected future peak-load intervals to off-peak periods first. If the target is still not met, also move selected future mid-load intervals to off-peak periods.",
+        "total_shifted_duration_hours": 60.67,
+        "total_shifted_energy_kWh": 245.9,
+        "estimated_reduction_KRW": 2874.77,
+        "estimated_new_total_cost_KRW": 42854.66,
+        "remaining_gap_to_target_KRW": 2854.66,
+        "target_met": false,
+        "off_peak_shifting_alone_is_enough": false,
+        "clear_conclusion_kr": "결론: 오늘 이후 최대부하와 중간부하 작업을 모두 경부하로 옮겨도 목표 40,000원 이하 달성은 안 됩니다. 경부하 이동 후 예상 총액은 42,854.66원이고, 아직 2,854.66원이 부족합니다. 따라서 경부하 이동에 더해 비긴급 작업 일부를 다음 검침기간으로 이연해야 합니다.",
+        "peak_to_off_peak": {
+          "selected_interval_count": 89,
+          "moved_energy_kWh": 108.8,
+          "moved_duration_hours": 29.67,
+          "estimated_saving_KRW": 2230.4,
+          "first_selected_timestamp": "2026-04-23 11:20:00",
+          "last_selected_timestamp": "2026-04-30 16:40:00"
+        },
+        "mid_to_off_peak_added_if_needed": {
+          "selected_interval_count": 93,
+          "moved_energy_kWh": 137.1,
+          "moved_duration_hours": 31.0,
+          "estimated_saving_KRW": 644.37,
+          "first_selected_timestamp": "2026-04-23 09:00:00",
+          "last_selected_timestamp": "2026-04-30 19:00:00"
+        }
+      },
+      "non_urgent_jobs_action": {
+        "action_sentence_kr": "경부하 이동 없이 비긴급 작업 이연만으로 맞추려면, 오늘 이후 가장 늦은 작업부터 20.67시간/84.60 kWh를 다음 검침기간으로 넘기세요. 이 경우 현재 검침기간에서 약 5,797.55원이 빠지고, 예상 총액은 39,931.88원입니다.",
+        "instruction": "For non-urgent jobs, defer the latest selected future intervals to the next billing period until the current billing-period cost is below the target.",
+        "deferral_summary": {
+          "selected_interval_count": 62,
+          "moved_energy_kWh": 84.6,
+          "moved_duration_hours": 20.67,
+          "estimated_saving_KRW": 5797.55,
+          "first_selected_timestamp": "2026-04-29 10:00:00",
+          "last_selected_timestamp": "2026-04-30 19:00:00"
+        },
+        "estimated_current_period_reduction_KRW": 5797.55,
+        "estimated_new_total_cost_KRW": 39931.88,
+        "remaining_gap_to_target_KRW": 0.0,
+        "target_met": true
+      },
+      "hybrid_action": {
+        "action_sentence_kr": "추천 최종안은 혼합 전략입니다. 오늘 이후 작업 중 최종적으로 경부하에서 수행할 작업은 48.67시간/197.00 kWh입니다. 그리고 목표 금액을 맞추기 위해 비긴급 월말 작업 12.00시간/48.90 kWh를 다음 검침기간으로 이연하세요. 즉, 최종 스케줄은 '경부하 수행 48.67시간 + 다음달 이연 12.00시간'입니다. 이 혼합 전략의 예상 총액은 39,998.90원이며, 목표 40,000원에는 도달합니다.",
+        "instruction": "For mixed urgency, first apply within-period off-peak shifting for urgent work, then defer only the remaining non-urgent intervals required to meet the target.",
+        "urgent_shift_reduction_KRW": 2874.77,
+        "final_off_peak_shift_after_deferral": {
+          "moved_duration_hours": 48.67,
+          "moved_energy_kWh": 197.0,
+          "interpretation": "These are the initially shifted peak/mid-load intervals that remain scheduled in off-peak after removing intervals deferred to the next billing period."
+        },
+        "additional_deferral_summary": {
+          "selected_interval_count": 36,
+          "moved_energy_kWh": 48.9,
+          "moved_duration_hours": 12.0,
+          "estimated_saving_KRW": 2855.76,
+          "first_selected_timestamp": "2026-04-29 17:40:00",
+          "last_selected_timestamp": "2026-04-30 19:00:00"
+        },
+        "additional_deferral_reduction_KRW": 2855.76,
+        "estimated_total_reduction_KRW": 5730.53,
+        "estimated_new_total_cost_KRW": 39998.9,
+        "remaining_gap_to_target_KRW": 0.0,
+        "target_met": true
+      }
+    },
+    "adjustable_future_energy_by_load_period_kWh": {
+      "off_peak": 38.3,
+      "mid_load": 137.1,
+      "peak_load": 108.8
+    },
+    "adjustable_future_cost_by_load_period_KRW": {
+      "off_peak": 2236.72,
+      "mid_load": 8651.01,
+      "peak_load": 8584.32
+    },
+    "strategy_A_urgent_jobs_within_billing_period": {
+      "description": "For urgent jobs, do not move work to next month. Shift adjustable future peak-load intervals to off-peak periods first; if insufficient, also shift future mid-load intervals to off-peak periods.",
+      "peak_to_off_peak": {
+        "selected_interval_count": 89,
+        "moved_energy_kWh": 108.8,
+        "moved_duration_hours": 29.67,
+        "estimated_saving_KRW": 2230.4,
+        "first_selected_timestamp": "2026-04-23 11:20:00",
+        "last_selected_timestamp": "2026-04-30 16:40:00"
+      },
+      "mid_to_off_peak_added_if_needed": {
+        "selected_interval_count": 93,
+        "moved_energy_kWh": 137.1,
+        "moved_duration_hours": 31.0,
+        "estimated_saving_KRW": 644.37,
+        "first_selected_timestamp": "2026-04-23 09:00:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      },
+      "total_shifted_energy_kWh": 245.9,
+      "total_shifted_duration_hours": 60.67,
+      "estimated_reduction_KRW": 2874.77,
+      "estimated_new_total_cost_KRW": 42854.66,
+      "remaining_gap_to_target_KRW": 2854.66,
+      "target_met": false
+    },
+    "strategy_B_non_urgent_jobs_next_billing_deferral": {
+      "description": "For non-urgent jobs, defer the latest adjustable future intervals to the next billing period. This reduces current-period energy charge but does not eliminate energy consumption.",
+      "deferral_summary": {
+        "selected_interval_count": 62,
+        "moved_energy_kWh": 84.6,
+        "moved_duration_hours": 20.67,
+        "estimated_saving_KRW": 5797.55,
+        "first_selected_timestamp": "2026-04-29 10:00:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      },
+      "estimated_current_period_reduction_KRW": 5797.55,
+      "estimated_new_total_cost_KRW": 39931.88,
+      "remaining_gap_to_target_KRW": 0.0,
+      "target_met": true,
+      "warning": "Deferral is a billing-period load management strategy, not an energy-saving strategy."
+    },
+    "strategy_C_hybrid_if_needed": {
+      "description": "Apply within-period shifting for urgent-adjustable work first, then defer selected remaining non-urgent future intervals only if needed.",
+      "urgent_shift_reduction_KRW": 2874.77,
+      "additional_deferral_summary": {
+        "selected_interval_count": 36,
+        "moved_energy_kWh": 48.9,
+        "moved_duration_hours": 12.0,
+        "estimated_saving_KRW": 2855.76,
+        "first_selected_timestamp": "2026-04-29 17:40:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      },
+      "additional_deferral_reduction_KRW": 2855.76,
+      "deferred_from_initial_off_peak_shift": {
+        "selected_interval_count": 36,
+        "moved_energy_kWh": 48.9,
+        "moved_duration_hours": 12.0,
+        "estimated_saving_KRW": 2855.76,
+        "first_selected_timestamp": "2026-04-29 17:40:00",
+        "last_selected_timestamp": "2026-04-30 19:00:00"
+      },
+      "split_consistency_check": {
+        "initial_shift_candidate_duration_hours": 60.67,
+        "final_off_peak_duration_hours": 48.67,
+        "deferred_from_shift_duration_hours": 12.0,
+        "duration_balance_error_hours": 0.0,
+        "initial_shift_candidate_energy_kWh": 245.9,
+        "final_off_peak_energy_kWh": 197.0,
+        "deferred_from_shift_energy_kWh": 48.9,
+        "energy_balance_error_kWh": 0.0
+      },
+      "final_off_peak_shift_after_deferral": {
+        "moved_duration_hours": 48.67,
+        "moved_energy_kWh": 197.0,
+        "interpretation": "These are the initially shifted peak/mid-load intervals that remain scheduled in off-peak after removing intervals deferred to the next billing period."
+      },
+      "estimated_total_reduction_KRW": 5730.53,
+      "estimated_new_total_cost_KRW": 39998.9,
+      "remaining_gap_to_target_KRW": 0.0,
+      "target_met": true
+    },
+    "final_recommendation_summary": {
+      "target_met_by_urgent_within_period_shift": false,
+      "target_met_by_non_urgent_deferral": true,
+      "target_met_by_hybrid_strategy": true,
+      "recommended_action": "Within-period time shifting alone is insufficient. For non-urgent jobs, defer the latest future intervals to the next billing period to meet the target.",
+      "decision_rule": "Urgent due date -> Strategy A. Non-urgent due date -> Strategy B. Mixed due dates -> Strategy C."
+    },
+    "selected_urgent_shift_preview_first_12": [
+      {
+        "timestamp": "2026-04-30 16:40:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 0.1,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 2.05
+      },
+      {
+        "timestamp": "2026-04-30 16:20:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 0.1,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 2.05
+      },
+      {
+        "timestamp": "2026-04-30 16:00:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 0.8,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 16.4
+      },
+      {
+        "timestamp": "2026-04-30 15:40:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.5,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 30.75
+      },
+      {
+        "timestamp": "2026-04-30 15:20:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 32.8
+      },
+      {
+        "timestamp": "2026-04-30 15:00:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 32.8
+      },
+      {
+        "timestamp": "2026-04-30 14:40:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 32.8
+      },
+      {
+        "timestamp": "2026-04-30 14:20:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 32.8
+      },
+      {
+        "timestamp": "2026-04-30 14:00:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 32.8
+      },
+      {
+        "timestamp": "2026-04-30 13:40:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 32.8
+      },
+      {
+        "timestamp": "2026-04-30 13:20:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.7,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 34.85
+      },
+      {
+        "timestamp": "2026-04-30 13:00:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.2,
+        "tariff_rate": 78.9,
+        "destination_load_period": "off_peak",
+        "destination_rate": 58.4,
+        "saving_KRW": 24.6
+      }
+    ],
+    "selected_deferral_preview_first_12": [
+      {
+        "timestamp": "2026-04-30 19:00:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.2,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 75.72
+      },
+      {
+        "timestamp": "2026-04-30 18:40:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.7,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 107.27
+      },
+      {
+        "timestamp": "2026-04-30 18:20:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.7,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 107.27
+      },
+      {
+        "timestamp": "2026-04-30 18:00:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 100.96
+      },
+      {
+        "timestamp": "2026-04-30 17:40:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.7,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 107.27
+      },
+      {
+        "timestamp": "2026-04-30 17:20:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.7,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 107.27
+      },
+      {
+        "timestamp": "2026-04-30 17:00:00",
+        "load_period": "mid_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.5,
+        "tariff_rate": 63.1,
+        "deferred_current_period_cost_reduction_KRW": 94.65
+      },
+      {
+        "timestamp": "2026-04-30 16:40:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 0.1,
+        "tariff_rate": 78.9,
+        "deferred_current_period_cost_reduction_KRW": 7.89
+      },
+      {
+        "timestamp": "2026-04-30 16:20:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 0.1,
+        "tariff_rate": 78.9,
+        "deferred_current_period_cost_reduction_KRW": 7.89
+      },
+      {
+        "timestamp": "2026-04-30 16:00:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 0.8,
+        "tariff_rate": 78.9,
+        "deferred_current_period_cost_reduction_KRW": 63.12
+      },
+      {
+        "timestamp": "2026-04-30 15:40:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.5,
+        "tariff_rate": 78.9,
+        "deferred_current_period_cost_reduction_KRW": 118.35
+      },
+      {
+        "timestamp": "2026-04-30 15:20:00",
+        "load_period": "peak_load",
+        "season": "spring_fall",
+        "interval_energy_kWh": 1.6,
+        "tariff_rate": 78.9,
+        "deferred_current_period_cost_reduction_KRW": 126.24
+      }
+    ],
+    "data_quality": {
+      "status": "success",
+      "data_path": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\시간대별 요금 비교\\DS_1 month_raw.csv",
+      "detected_columns": {
+        "timestamp_col": "시간",
+        "cumulative_energy_col": "undefined(유효전력량계 (0.1kwh))",
+        "energy_unit_multiplier_applied": 1.0
+      },
+      "negative_diff_count_treated_as_reset_or_invalid": 2,
+      "estimated_interval_hours": 0.3333333333333333,
+      "first_timestamp": "2026-04-01 00:20:00",
+      "last_timestamp": "2026-05-01 23:40:00"
+    }
+  }
+}

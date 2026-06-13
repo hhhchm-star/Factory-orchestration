@@ -1,0 +1,218 @@
+{
+  "company": "SJ",
+  "model_name": "ViT",
+  "task_name": "ANOMALY_DETECTION",
+  "source_dir": "C:\\Users\\user\\Desktop\\한국생산기술연구원_TOMI_RawData\\20230320_세진공업",
+  "saved_at": "2026-03-25 17:42:04",
+  "config": {
+    "CHANNELS": [
+      "A",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "USE_CHANNELS_FOR_MASK": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "FREQ_RANGE": [
+      10,
+      250
+    ],
+    "WIN_LEN": 16,
+    "WIN_STRIDE": 4,
+    "MIN_WIN_LEN": 8,
+    "USE_LOG1P": true,
+    "SMOOTH_WIN": 7,
+    "MIN_ON_LEN": 5,
+    "THR_E": 0.0222504,
+    "NORM_LOCAL_Q": [
+      1.0,
+      99.5
+    ],
+    "BATCH": 16,
+    "EPOCHS": 100,
+    "LR": 0.0003,
+    "WEIGHT_DECAY": 0.05,
+    "EARLY_PATIENCE": 15
+  },
+  "best_threshold_window": {
+    "best_thr_window": 0.9958523511886597,
+    "best_f1_window": 0.7475728155339806
+  },
+  "window_level_metrics_best_thr": {
+    "name": "Window",
+    "n_samples": 29497,
+    "pos_rate": 0.010001017052581619,
+    "acc": 0.9947113265755839,
+    "f1": 0.7475728155339806,
+    "auroc": 0.9970008439171221,
+    "auprc": 0.8153320649350608,
+    "confusion_matrix": {
+      "tn": 29110,
+      "fp": 92,
+      "fn": 64,
+      "tp": 231
+    }
+  },
+  "indicator_summary": {
+    "risk_level": "Normal",
+    "current_state": "vibration/noise anomaly probability is stable with low persistence",
+    "trend": "stable",
+    "persistence_level": "low",
+    "uncertainty_level": "medium",
+    "abnormality_scope": "process-local anomaly evidence"
+  },
+  "evidence": {
+    "probability_summary": {
+      "mean_prob": 0.022135084782243016,
+      "std_prob": 0.14411623075541646,
+      "p90_prob": 0.000104160574846901,
+      "p95_prob": 0.00011061396071454503,
+      "p99_prob": 0.9967166352272033,
+      "recent_mean_prob": 0.02276318307779902,
+      "base_mean_prob": 0.02197804024506539,
+      "recent_vs_base_prob_delta_pct": 3.572395294300116
+    },
+    "threshold_violation": {
+      "violation_ratio_pct": 1.0950266128758857,
+      "recent_violation_ratio_pct": 1.1016949152542372,
+      "max_consecutive_violations": 2
+    },
+    "ground_truth_window_stats": {
+      "true_anomaly_ratio_pct": 1.0001017052581618,
+      "recent_true_anomaly_ratio_pct": 1.135593220338983
+    },
+    "file_level_summary": {
+      "num_files": 601,
+      "num_files_with_predicted_abnormal_windows": 68,
+      "mean_file_violation_ratio_pct": 1.2582482250105247,
+      "max_file_violation_ratio_pct": 100.0,
+      "mean_file_max_prob": 0.18337938303762066
+    }
+  },
+  "top_abnormal_windows": [
+    {
+      "stem": "1690_REC_230109135155_0",
+      "win_id": 4,
+      "label": 1,
+      "prob": 0.9995121955871582
+    },
+    {
+      "stem": "683_REC_221212134935_0",
+      "win_id": 3,
+      "label": 1,
+      "prob": 0.9995031356811523
+    },
+    {
+      "stem": "683_REC_221212134935_0",
+      "win_id": 0,
+      "label": 1,
+      "prob": 0.9995028972625732
+    },
+    {
+      "stem": "251_REC_221130133318_0",
+      "win_id": 0,
+      "label": 1,
+      "prob": 0.9995021820068359
+    },
+    {
+      "stem": "2844_REC_230210161911_0",
+      "win_id": 284,
+      "label": 1,
+      "prob": 0.9995012283325195
+    },
+    {
+      "stem": "67_REC_221125104627_0",
+      "win_id": 7,
+      "label": 1,
+      "prob": 0.9995001554489136
+    },
+    {
+      "stem": "2474_REC_230131091516_0",
+      "win_id": 186,
+      "label": 1,
+      "prob": 0.9994993209838867
+    },
+    {
+      "stem": "67_REC_221125104627_0",
+      "win_id": 0,
+      "label": 1,
+      "prob": 0.9994988441467285
+    },
+    {
+      "stem": "683_REC_221212134935_0",
+      "win_id": 4,
+      "label": 1,
+      "prob": 0.9994988441467285
+    },
+    {
+      "stem": "3200_REC_230220140423_0",
+      "win_id": 3,
+      "label": 1,
+      "prob": 0.9994961023330688
+    }
+  ],
+  "top_abnormal_files": [
+    {
+      "stem": "1690_REC_230109135155_0",
+      "num_windows": 28,
+      "mean_prob": 0.07148682919042974,
+      "max_prob": 0.9995121955871582,
+      "violation_ratio_pct": 7.142857142857142,
+      "true_anomaly_ratio_pct": 7.142857142857142
+    },
+    {
+      "stem": "683_REC_221212134935_0",
+      "num_windows": 15,
+      "mean_prob": 0.31753207016784774,
+      "max_prob": 0.9995031356811523,
+      "violation_ratio_pct": 26.666666666666668,
+      "true_anomaly_ratio_pct": 26.666666666666668
+    },
+    {
+      "stem": "251_REC_221130133318_0",
+      "num_windows": 50,
+      "mean_prob": 0.04005203026928939,
+      "max_prob": 0.9995021820068359,
+      "violation_ratio_pct": 4.0,
+      "true_anomaly_ratio_pct": 4.0
+    },
+    {
+      "stem": "2844_REC_230210161911_0",
+      "num_windows": 93,
+      "mean_prob": 0.020608679027489377,
+      "max_prob": 0.9995012283325195,
+      "violation_ratio_pct": 1.0752688172043012,
+      "true_anomaly_ratio_pct": 2.1505376344086025
+    },
+    {
+      "stem": "67_REC_221125104627_0",
+      "num_windows": 3,
+      "mean_prob": 0.9988540013631185,
+      "max_prob": 0.9995001554489136,
+      "violation_ratio_pct": 100.0,
+      "true_anomaly_ratio_pct": 100.0
+    }
+  ],
+  "llm_evidence_packet": {
+    "key_findings": [
+      "Window-level threshold violation ratio is 1.10%.",
+      "Recent anomaly probability trend is stable.",
+      "Maximum consecutive abnormal windows is 2.",
+      "Risk level is classified as Normal."
+    ],
+    "operational_meaning": [
+      "This module should be interpreted as evidence of deviation in vibration/noise pattern from learned normal behavior.",
+      "Repeated high-probability abnormal windows strengthen the case for persistent process instability rather than isolated noise.",
+      "If vibration/noise abnormality appears together with electrical burden increase, the evidence for meaningful machining deviation becomes stronger."
+    ],
+    "recommended_action": {
+      "Normal": "Continue monitoring without intervention.",
+      "Warning": "Monitor closely and check whether abnormal pattern becomes persistent.",
+      "Risk": "Inspect machining stability and identify possible sources of abnormal vibration/noise.",
+      "Critical": "Take immediate action and review process operation before continued machining."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+Operational action should be determined based on the assigned risk level.
+
+Normal:
+Continue monitoring without intervention.
+
+Warning:
+Monitor closely and track whether abnormal signals become persistent or increase.
+
+Risk:
+Perform inspection and identify possible sources of instability before it worsens.
+
+Critical:
+Take immediate action, including process adjustment or temporary stop if necessary.
+
+If only one signal is abnormal, act cautiously.
+If multiple signals or modules agree, increase action priority.
+
+If both cost-related and quality-related issues are present, stronger action is required.
+
+The goal is to apply proportional action:
+monitor → inspect → intervene → immediate action.

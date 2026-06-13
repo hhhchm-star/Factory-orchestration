@@ -1,0 +1,276 @@
+domain_knowledge_name: KEPCO_industrial_power_B_high_voltage_A_option_1
+description: >
+  KEPCO industrial electricity tariff structure for Industrial Power (B),
+  High-voltage A, Option I. This structured knowledge is intended for
+  cost-aware scheduling, time-of-use electricity cost estimation, and
+  LLM-based factory-level intervention reasoning.
+
+country: South Korea
+utility: Korea Electric Power Corporation
+tariff_category_korean: 산업용 전력(을)
+voltage_class_korean: 고압A
+option_korean: 선택Ⅰ
+
+tariff_category_english: Industrial Power (B)
+voltage_class_english: High-voltage A
+option_english: Option I
+
+billing_structure:
+  basic_charge:
+    value: 6200
+    unit: KRW_per_kW
+    description: >
+      Monthly basic charge applied per kW of contract demand or billing demand.
+      For the present scheduling simulation, this term may be treated as constant
+      if the intervention does not change the contracted demand or billing demand.
+
+  energy_charge:
+    unit: KRW_per_kWh
+    description: >
+      Energy charge is calculated by multiplying interval energy consumption
+      by the time-of-use tariff rate corresponding to the season and load period.
+
+calculation_formula:
+  interval_energy_kWh: "E_interval[t] = cumulative_active_energy[t] - cumulative_active_energy[t-1]"
+  interval_cost_KRW: "cost[t] = E_interval[t] * tariff_rate[season][load_period]"
+  total_energy_charge_KRW: "sum(cost[t] for all intervals)"
+  total_bill_simplified_KRW: "basic_charge + total_energy_charge_KRW"
+  normalized_cost_for_simulation: "sum(E_interval[t] * normalized_weight[season][load_period])"
+
+seasons:
+  summer:
+    korean_name: 여름철
+    months: [7, 8]
+    description: "July to August"
+
+  spring_fall:
+    korean_name: 봄·가을철
+    months: [3, 4, 5, 6, 9, 10]
+    description: "March to June and September to October"
+
+  winter:
+    korean_name: 겨울철
+    months: [11, 12, 1, 2]
+    description: "November to February"
+
+time_of_use_periods:
+  summer:
+    off_peak:
+      korean_name: 경부하
+      intervals:
+        - "23:00-09:00"
+      description: "Low-load period"
+
+    mid_load:
+      korean_name: 중간부하
+      intervals:
+        - "09:00-11:00"
+        - "12:00-13:00"
+        - "17:00-23:00"
+      description: "Mid-load period"
+
+    peak_load:
+      korean_name: 최대부하
+      intervals:
+        - "11:00-12:00"
+        - "13:00-17:00"
+      description: "Peak-load period"
+
+  spring_fall:
+    off_peak:
+      korean_name: 경부하
+      intervals:
+        - "23:00-09:00"
+      description: "Low-load period"
+
+    mid_load:
+      korean_name: 중간부하
+      intervals:
+        - "09:00-11:00"
+        - "12:00-13:00"
+        - "17:00-23:00"
+      description: "Mid-load period"
+
+    peak_load:
+      korean_name: 최대부하
+      intervals:
+        - "11:00-12:00"
+        - "13:00-17:00"
+      description: "Peak-load period"
+
+  winter:
+    off_peak:
+      korean_name: 경부하
+      intervals:
+        - "23:00-09:00"
+      description: "Low-load period"
+
+    mid_load:
+      korean_name: 중간부하
+      intervals:
+        - "09:00-10:00"
+        - "12:00-17:00"
+        - "20:00-22:00"
+      description: "Mid-load period"
+
+    peak_load:
+      korean_name: 최대부하
+      intervals:
+        - "10:00-12:00"
+        - "17:00-20:00"
+        - "22:00-23:00"
+      description: "Peak-load period"
+
+energy_rates_KRW_per_kWh:
+  summer:
+    off_peak:
+      korean_name: 경부하
+      rate: 58.40
+    mid_load:
+      korean_name: 중간부하
+      rate: 83.90
+    peak_load:
+      korean_name: 최대부하
+      rate: 112.40
+
+  spring_fall:
+    off_peak:
+      korean_name: 경부하
+      rate: 58.40
+    mid_load:
+      korean_name: 중간부하
+      rate: 63.10
+    peak_load:
+      korean_name: 최대부하
+      rate: 78.90
+
+  winter:
+    off_peak:
+      korean_name: 경부하
+      rate: 65.30
+    mid_load:
+      korean_name: 중간부하
+      rate: 82.40
+    peak_load:
+      korean_name: 최대부하
+      rate: 105.70
+
+normalized_tariff_weights:
+  description: >
+    Normalized weights are calculated by dividing each time-of-use energy rate
+    by the off-peak rate of the same season. These weights can be used when
+    the study compares relative cost reduction rather than exact electricity bills.
+
+  summer:
+    off_peak:
+      korean_name: 경부하
+      weight: 1.000
+    mid_load:
+      korean_name: 중간부하
+      weight: 1.437
+    peak_load:
+      korean_name: 최대부하
+      weight: 1.925
+
+  spring_fall:
+    off_peak:
+      korean_name: 경부하
+      weight: 1.000
+    mid_load:
+      korean_name: 중간부하
+      weight: 1.080
+    peak_load:
+      korean_name: 최대부하
+      weight: 1.351
+
+  winter:
+    off_peak:
+      korean_name: 경부하
+      weight: 1.000
+    mid_load:
+      korean_name: 중간부하
+      weight: 1.262
+    peak_load:
+      korean_name: 최대부하
+      weight: 1.619
+
+special_day_rules:
+  saturday:
+    korean_rule: "공휴일이 아닌 토요일의 최대부하 시간대 사용전력량은 중간부하 시간대에 계량한다."
+    english_rule: >
+      On Saturdays that are not public holidays, energy consumption during
+      peak-load periods is treated as mid-load consumption.
+    implementation_rule: >
+      If date is Saturday and not a public holiday, convert peak_load to mid_load.
+
+  public_holiday:
+    korean_rule: "공휴일의 최대수요전력 및 사용전력량은 경부하 시간대에 계량한다."
+    english_rule: >
+      On public holidays, demand and energy consumption are treated as off-peak.
+    implementation_rule: >
+      If date is an official public holiday, assign all intervals to off_peak.
+    note: >
+      Temporary holidays designated by the government may be excluded depending
+      on the KEPCO rule interpretation and the available holiday calendar.
+
+recommended_use_for_llm_orchestration:
+  purpose: >
+    Use this tariff knowledge to support cost-aware scheduling and management
+    decisions in a factory-level LLM orchestration framework.
+
+  input_data_required:
+    - timestamp
+    - cumulative_active_energy
+    - optional_production_quantity
+    - optional_anomaly_score
+    - optional_downstream_capacity
+
+  basic_procedure:
+    - "Determine season from timestamp month."
+    - "Determine load period from timestamp time and season."
+    - "Apply Saturday and public holiday exceptions if holiday information is available."
+    - "Calculate interval energy by differencing cumulative active energy."
+    - "Apply KRW/kWh tariff rate or normalized tariff weight."
+    - "Compare original schedule and intervention schedule."
+
+  cost_aware_intervention_logic:
+    original_schedule:
+      description: >
+        Use the original chronological production schedule without intervention.
+    cost_aware_schedule:
+      description: >
+        Shift selected high-energy production intervals from peak-load or mid-load
+        periods to lower-cost off-peak periods while preserving total production
+        and total energy consumption as much as possible.
+    expected_result:
+      description: >
+        Total production and total energy consumption remain nearly unchanged,
+        but the total time-of-use energy charge decreases because a larger portion
+        of energy consumption occurs during lower-tariff periods.
+
+  extension_to_advanced_scenarios:
+    cost_plus_anomaly_aware:
+      description: >
+        Extend cost-aware scheduling by avoiding time slots or production intervals
+        with high anomaly risk. The schedule is selected by considering both
+        electricity cost and anomaly exposure.
+
+    cost_plus_anomaly_plus_downstream_aware:
+      description: >
+        Extend cost + anomaly-aware scheduling by additionally considering
+        downstream process capacity. The schedule avoids excessive downstream
+        overload or bottleneck while still reducing electricity cost and anomaly risk.
+
+notes_for_paper:
+  interpretation: >
+    This tariff structure supports a cost-aware intervention scenario in which
+    electricity cost is reduced not by decreasing production volume or total
+    energy consumption, but by redistributing energy-intensive production intervals
+    from high-tariff periods to lower-tariff periods.
+
+  recommended_expression: >
+    The electricity cost was estimated using the KEPCO industrial time-of-use
+    tariff structure for Industrial Power (B), High-voltage A, Option I. Interval
+    energy consumption was calculated from cumulative active energy readings,
+    and each interval was assigned to off-peak, mid-load, or peak-load periods
+    according to its timestamp.

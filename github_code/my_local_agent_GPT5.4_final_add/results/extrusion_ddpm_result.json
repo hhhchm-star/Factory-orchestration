@@ -1,0 +1,243 @@
+{
+  "process_name": "Plastic_Extrusion",
+  "module_name": "extrusion_ddpm",
+  "model_name": "DDPM",
+  "task_name": "ANOMALY_DETECTION",
+  "source_csv": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\Plastic extrusion\\소성가공 압출공정 데이터셋.csv",
+  "saved_at": "2026-03-25 16:25:07",
+  "config": {
+    "WINDOW": 80,
+    "ANOM_RATIO_THR": 0.1,
+    "STRIDE_EVAL": 10,
+    "STRIDE_TRAIN": 1,
+    "BATCH": 32,
+    "EPOCHS": 30,
+    "LR": 0.0002,
+    "DDPM_T": 500,
+    "SCORE_TSET": [
+      25,
+      50,
+      100,
+      150,
+      200,
+      300,
+      400
+    ],
+    "K_NOISE": 4,
+    "USE_6CH_SEQMAP": true,
+    "IN_CH": 6,
+    "SIGMA_FIXED": [
+      0.05598800256848335,
+      0.8478556871414185,
+      0.05000000074505806
+    ]
+  },
+  "data_info": {
+    "num_total_rows": 17280,
+    "num_train_windows": 17024,
+    "num_val_windows": 255,
+    "num_test_windows": 272,
+    "num_test_normal_windows": 255,
+    "num_test_anomaly_windows": 17
+  },
+  "performance_summary": {
+    "mean_score_normal": 0.013367731124162674,
+    "mean_score_anom": 0.0425148531794548,
+    "AUROC": 0.9946943483275663,
+    "AUPRC": 0.9633572886168043
+  },
+  "best_threshold_result": {
+    "thr": 0.024304905906319618,
+    "thr_type": "quantile",
+    "thr_name": "q0.99",
+    "ACC": 0.9926470588235294,
+    "Precision": 0.9411764705882353,
+    "Recall": 0.9411764705882353,
+    "F1": 0.9411764705882353,
+    "ConfusionMatrix_TN_FP_FN_TP": [
+      254,
+      1,
+      1,
+      16
+    ]
+  },
+  "indicator_summary": {
+    "risk_level": "Risk",
+    "current_state": "extrusion anomaly pattern is stable with medium persistence",
+    "trend": "stable",
+    "persistence_level": "medium",
+    "uncertainty_level": "high",
+    "abnormality_scope": "process-local anomaly evidence"
+  },
+  "evidence": {
+    "score_summary": {
+      "test_score_mean": 0.015189426511128926,
+      "test_score_std": 0.008491114344934067,
+      "test_score_p95": 0.029138209763914312,
+      "test_score_p99": 0.058988753855228435,
+      "recent_score_mean": 0.014955136654051867,
+      "base_score_mean": 0.015248808732968733,
+      "recent_vs_base_score_delta_pct": -1.9258677282452834
+    },
+    "threshold_violation": {
+      "best_threshold": 0.024304905906319618,
+      "violation_ratio_pct": 6.25,
+      "recent_violation_ratio_pct": 5.454545454545454,
+      "max_consecutive_violations": 1,
+      "multi_peak_count": 2
+    },
+    "ground_truth_window_stats": {
+      "true_anomaly_ratio_pct": 6.25,
+      "recent_true_anomaly_ratio_pct": 5.454545454545454
+    },
+    "validation_reference": {
+      "val_score_mean": 0.013635829091072083,
+      "val_score_std": 0.0032333575654774904,
+      "val_score_p95": 0.01937473565340042,
+      "val_score_p99": 0.024304905906319618
+    }
+  },
+  "top_abnormal_intervals": [
+    {
+      "start_idx": 9610,
+      "end_idx": 9839,
+      "start_time": null,
+      "end_time": null,
+      "window_count": 16,
+      "mean_score": 0.04400858737062663,
+      "max_score": 0.06675796210765839,
+      "true_anomaly_window_ratio_pct": 100.0
+    },
+    {
+      "start_idx": 14780,
+      "end_idx": 14859,
+      "start_time": null,
+      "end_time": null,
+      "window_count": 1,
+      "mean_score": 0.026987023651599884,
+      "max_score": 0.026987023651599884,
+      "true_anomaly_window_ratio_pct": 0.0
+    }
+  ],
+  "signal_context_summary": [
+    {
+      "signal_name": "EX1.MELT_P_PV",
+      "top_interval_stats": [
+        {
+          "interval_start_idx": 9610,
+          "interval_end_idx": 9839,
+          "mean": 13.57431782608696,
+          "std": 2.618620116211983,
+          "min": 11.5063,
+          "max": 20.3875
+        },
+        {
+          "interval_start_idx": 14780,
+          "interval_end_idx": 14859,
+          "mean": 1.39181625,
+          "std": 1.3511579177175914,
+          "min": 1.0063,
+          "max": 8.225
+        }
+      ]
+    },
+    {
+      "signal_name": "EX1.MD_PV",
+      "top_interval_stats": [
+        {
+          "interval_start_idx": 9610,
+          "interval_end_idx": 9839,
+          "mean": 46.544676956521734,
+          "std": 30.147323238696817,
+          "min": 0.0,
+          "max": 75.6126
+        },
+        {
+          "interval_start_idx": 14780,
+          "interval_end_idx": 14859,
+          "mean": 71.197105,
+          "std": 0.01355503504237281,
+          "min": 71.162,
+          "max": 71.2215
+        }
+      ]
+    },
+    {
+      "signal_name": "EX1.H2O_PV",
+      "top_interval_stats": [
+        {
+          "interval_start_idx": 9610,
+          "interval_end_idx": 9839,
+          "mean": 45.92173913043478,
+          "std": 0.8037718266637455,
+          "min": 45.0,
+          "max": 47.0
+        },
+        {
+          "interval_start_idx": 14780,
+          "interval_end_idx": 14859,
+          "mean": 43.7125,
+          "std": 0.5956876278721928,
+          "min": 43.0,
+          "max": 47.0
+        }
+      ]
+    }
+  ],
+  "threshold_candidates": [
+    {
+      "thr_type": "quantile",
+      "thr_name": "q0.99",
+      "thr_value": 0.024304905906319618
+    },
+    {
+      "thr_type": "quantile",
+      "thr_name": "q0.98",
+      "thr_value": 0.02221537008881569
+    },
+    {
+      "thr_type": "quantile",
+      "thr_name": "q0.97",
+      "thr_value": 0.0208680871874094
+    },
+    {
+      "thr_type": "quantile",
+      "thr_name": "q0.95",
+      "thr_value": 0.01937473565340042
+    },
+    {
+      "thr_type": "fpr_target",
+      "thr_name": "fpr0.005",
+      "thr_value": 0.02670072391629219
+    },
+    {
+      "thr_type": "fpr_target",
+      "thr_name": "fpr0.010",
+      "thr_value": 0.024744505062699318
+    },
+    {
+      "thr_type": "fpr_target",
+      "thr_name": "fpr0.020",
+      "thr_value": 0.0222804956138134
+    }
+  ],
+  "llm_evidence_packet": {
+    "key_findings": [
+      "Test anomaly-score mean is 0.015189 and recent score trend is stable.",
+      "Threshold violation ratio is 6.25% with max consecutive violation 1.",
+      "Top abnormal interval count is 2.",
+      "Risk level is classified as Risk."
+    ],
+    "operational_meaning": [
+      "Anomaly score represents deviation from learned normal patterns, not a direct fault type.",
+      "Repeated threshold violations suggest persistent or recurring process instability rather than isolated noise.",
+      "Interpret anomaly together with melt pressure, motor speed, and chamber water temperature behavior."
+    ],
+    "recommended_action": {
+      "Normal": "Continue monitoring without intervention.",
+      "Warning": "Monitor closely and check whether abnormal pattern becomes persistent.",
+      "Risk": "Inspect process condition and identify sources of instability.",
+      "Critical": "Take immediate action and review process operation before continued production."
+    }
+  }
+}

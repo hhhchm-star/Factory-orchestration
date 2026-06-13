@@ -1,0 +1,75 @@
+{
+  "company": "SJ",
+  "model_name": "CNN-LSTM",
+  "task_name": "POWER_NOWCAST",
+  "target": "AP",
+  "source_csv": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\V2\\data\\SJ.csv",
+  "saved_at": "2026-03-25 18:01:48",
+  "time_info": {
+    "time_start": "2023-07-14 08:30:00",
+    "time_end": "2023-07-14 17:40:00",
+    "num_points": 56
+  },
+  "metrics": {
+    "MAE": 0.7154895067214966,
+    "RMSE": 0.9545256495475769,
+    "NRMSE": 0.000785617798101157,
+    "MAPE_percent": 1.7996960878372192
+  },
+  "indicator_summary": {
+    "risk_level": "Critical",
+    "current_state": "AP behavior is decreasing with improving prediction error",
+    "trend": "decreasing",
+    "error_trend": "improving",
+    "persistence_level": "low",
+    "uncertainty_level": "low"
+  },
+  "prediction_summary": {
+    "y_true_mean": 1135.1785888671875,
+    "y_true_min": -2.0,
+    "y_true_max": 1213.0,
+    "y_pred_mean": 1135.129638671875,
+    "y_pred_min": -3.946502685546875,
+    "y_pred_max": 1212.7989501953125,
+    "error_mean": 0.049007415771484375,
+    "error_std": 0.9532667398452759,
+    "error_min": -1.88037109375,
+    "error_max": 2.8856201171875
+  },
+  "evidence": {
+    "recent_vs_base": {
+      "recent_mean_true": 1087.4166259765625,
+      "base_mean_true": 1148.20458984375,
+      "recent_mean_pred": 1087.021484375,
+      "base_mean_pred": 1148.25,
+      "recent_vs_base_true_delta_pct": -5.29417530676569,
+      "recent_vs_base_pred_delta_pct": -5.332333169994929,
+      "recent_vs_base_error_delta_pct": -26.112399447368905
+    },
+    "error_summary": {
+      "overall_mae": 0.7154895067214966,
+      "recent_mae": 0.5599924921989441,
+      "p90_abs_error": 1.6470947265625,
+      "p95_abs_error": 1.88983154296875,
+      "max_abs_error": 2.8856201171875
+    },
+    "spike_summary": {
+      "spike_ratio_pct": 10.714285714285714,
+      "max_consecutive_spikes": 2
+    }
+  },
+  "top_error_intervals": [],
+  "llm_evidence_packet": {
+    "key_findings": [
+      "Recent AP trend is decreasing.",
+      "Prediction error trend is improving.",
+      "Top 10% error spike ratio is 10.71%.",
+      "Risk level is classified as Critical."
+    ],
+    "operational_meaning": [
+      "Active power should be interpreted mainly as machine-level load and burden.",
+      "A sustained increase in AP may indicate heavier operation or increased machining load.",
+      "Prediction error or repeated deviation peaks suggest reduced predictability of current operating behavior."
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+Industrial electricity cost in the Oncor Texas tariff is determined not by a single variable, but by a combination of energy usage (kWh), demand level (kW), power factor (PF), and the applicable service voltage class. These factors influence cost through different mechanisms. In this tariff, kWh determines usage-based charges, kW determines demand-based charges, PF can increase billed demand when it falls below the required threshold, and voltage determines which rate schedule applies and whether additional service-related charges may arise.
+
+The tariff explicitly shows that electricity billing can follow different structures depending on the service class. For example, under Primary Service ≤ 10 kW, the monthly Distribution System Charge is $0.010164 per kWh, with a Customer Charge of $9.43 and a Metering Charge of $19.60. In contrast, under Primary Service > 10 kW – Distribution Line, the monthly Distribution System Charge changes to $3.706828 per billing kW, with a Customer Charge of $15.23 and a Metering Charge of $46.60. This means that the billing logic changes materially once the applicable service class changes.
+
+1. Voltage
+
+Voltage does not appear in this tariff as a direct recurring billing penalty variable in the same way as kWh, kW, or PF. However, it is still economically important because it determines the applicable service class and therefore changes the billing structure itself. The tariff distinguishes between secondary service, primary service, and transmission service, and it separately defines standard voltages and corresponding rate schedules for those classes. Company service is provided only at Company’s standard voltages, and not all standard voltages are available at every location.
+
+This means voltage affects cost indirectly in two main ways. First, the voltage level determines which rate schedule applies, which then changes whether billing is mainly per kWh or per billing kW/4CP kW. Second, if the requested type of service is not available at the point of delivery, the tariff states that additional charges and special contract arrangements may be required before service can be furnished. In other words, voltage is not a direct penalty variable, but it can change both the billing method and the cost of obtaining service.
+
+The tariff also states that customers whose equipment is sensitive to voltage fluctuations or distorted waveforms are responsible for installing their own protective equipment. In addition, if customer loads create adverse effects on the delivery system, Company may require corrective apparatus and treat that as a Discretionary Service subject to the applicable rate schedule. Therefore, voltage-related problems may not show up as a simple tariff surcharge, but they can still create additional cost exposure through service requirements and corrective equipment.
+
+2. Power Factor (PF)
+
+Power factor is the most explicit penalty-related variable in this tariff. The document defines PF as the ratio of real power (kW) to apparent power (kVA), expressed as a percentage. If the customer’s load is measured at less than 95% lagging at the meter, Company may require the customer to install corrective equipment. If the customer does not correct the PF, the demand used for billing may be increased using the tariff’s adjustment formulas.
+
+The tariff gives the adjustment formula directly:
+
+Power Factor Adjusted Monthly NCP kW = (Actual Monthly NCP kW × 0.95) / Current Month Power Factor
+
+It also applies a similar formula for monthly coincident peak demand used in the 4CP calculation:
+
+Power Factor Adjusted Monthly CP kW = (Actual Monthly CP kW at ERCOT peak × 0.95) / Monthly Power Factor
+
+Then the Power Factor Adjusted 4-CP kW is defined as the average of the monthly CP kW values after PF adjustment, if applicable.
+
+This means PF below 95% directly increases the billing demand. For example, if actual monthly NCP is 100 kW and PF is 0.90, adjusted NCP becomes about 105.56 kW. If PF falls to 0.80, the same 100 kW actual demand becomes 118.75 kW for billing purposes. The economic implication is straightforward: lower PF increases the billed demand even if the actual kW demand does not change. This is a direct cost risk. The tariff also states that if poor PF causes delivery system problems for other customers and the customer fails to correct it, Company may install the necessary equipment and the customer must reimburse the Company for the cost.
+
+3. Cumulative Energy Metering / kWh
+
+Cumulative energy usage measured in kWh is one of the basic billing determinants in this tariff. The tariff states that meter data are used to calculate charges and explicitly includes kWh among the billing determinants. It also defines what is reported by volumetric (kWh) meters: the data include the start-of-period date, usage for the period, demand readings if available, end-of-period date, and end-of-period reading. This is essentially the tariff basis for cumulative energy billing.
+
+The economic role of cumulative energy is most visible in usage-based rate schedules. Under Primary Service ≤ 10 kW, the Distribution System Charge is $0.010164 per kWh, so the relationship is directly proportional: higher cumulative kWh produces higher energy-related delivery cost. In addition, several riders use class-specific billing determinants such as kWh, NCP kW, or 4CP kW, which means cumulative energy can also flow into rider-level charges depending on the class. For example, the TCRF table explicitly lists determinants in $/kWh, $/NCP kW, and $/4CP kW depending on the service class.
+
+At the same time, cumulative kWh by itself does not trigger a special discount or penalty formula in the way PF does. Its cost effect is primarily linear: more energy consumed means more usage-based charge where the applicable class bills on a per-kWh basis. Therefore, cumulative energy should be interpreted as a scale-of-use variable rather than a direct penalty variable.
+
+4. Active Power / Demand (ap, kW)
+
+Active power is economically important in this tariff mainly through demand billing, not just through energy usage. The document uses demand variables such as NCP kW, Billing kW, and 4CP kW. For example, under the Primary Service > 10 kW schedule, the Distribution System Charge is $3.706828 per billing kW, so the cost depends directly on the customer’s billed demand rather than only on total kWh.
+
+The tariff defines NCP kW as the kW supplied during the 15-minute period of maximum use during the billing month. It defines 4CP kW as the average of the customer’s integrated 15-minute demands at the time of the monthly ERCOT system 15-minute peak demand for June, July, August, and September of the previous calendar year, and this average is updated each year on January 1.
+
+The tariff also introduces an 80% ratchet. For some charges, the applicable Billing kW is the higher of the current month’s NCP kW or 80% of the highest monthly NCP kW established in the 11 months preceding the current billing month. This means one high-demand month can continue to affect later bills even when the current month demand is lower. In practice, this makes sudden peaks economically important. A short but large demand spike can create cost consequences beyond the single event itself.
+
+There is also a class-transition threshold. Under the Primary Service ≤ 10 kW schedule, the tariff states that any recorded demand greater than 10 kW will result in the premise being assigned to the Primary Greater Than 10 kW rate schedule in the following billing month. This is a clear numeric threshold where active power can change not only the billed amount but the entire applicable billing method.
+
+5. Reactive-Power-Related Behavior (rp)
+
+The tariff does not explicitly present reactive power, kVAR, or RP as an independent recurring billing determinant in the sections reviewed. In that sense, reactive power is less visible than kWh, kW, or PF. However, it is still relevant because PF is defined using real power and apparent power, and poor PF directly triggers demand adjustment. This means reactive-power-related behavior matters economically through its effect on PF rather than through a standalone kVAR charge in the reviewed tariff text.
+
+Therefore, RP should be interpreted as an indirect cost driver. If reactive power causes PF to fall below the 95% lagging threshold, then the tariff’s PF adjustment formula raises billed demand. In other words, even though the document does not explicitly state a $/kVAR penalty in the reviewed sections, reactive-power-related inefficiency can still lead to higher bills by worsening PF and increasing billing demand.
+
+Combined interpretation
+
+From a combined perspective, the Oncor tariff can be interpreted as follows. kWh determines the magnitude of energy usage where the applicable rate class bills on an energy basis. kW demand determines peak-related charges and can materially affect cost through NCP, Billing kW, 4CP, and the 80% ratchet. PF determines whether billed demand is inflated beyond actual demand, using the explicit threshold of 95% lagging and the tariff’s adjustment formulas. Voltage acts as a structural variable that determines the applicable service class and may also trigger additional service-related charges if the requested voltage is not available. Reactive-power-related behavior is not billed directly in the reviewed sections, but it remains economically relevant because it can degrade PF and thereby increase billed demand.
+
+In practical interpretation, electricity cost risk under this tariff should not be assessed from a single average variable. A system with moderate total kWh can still incur high charges if it produces a high 15-minute peak demand, crosses the 10 kW class threshold, or falls below 95% PF. Likewise, service requirements associated with voltage class can change the basic billing framework itself. For this reason, the variables in your dataset should be interpreted together: cumulative energy reflects total usage, active power reflects peak demand exposure, PF reflects efficiency-related billing adjustment, voltage reflects tariff structure and service availability, and RP reflects indirect PF-related cost risk.

@@ -1,0 +1,109 @@
+{
+  "module_name": "voltage_bnn",
+  "target": "voltage",
+  "source_csv": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\딥러닝_제조_MES_공유\\data_1day.csv",
+  "used_column": "Digital(선간전압 RS (V))",
+  "saved_at": "2026-03-25 15:40:24",
+  "data_info": {
+    "num_total": 1440,
+    "num_train": 864,
+    "num_cal": 288,
+    "num_test": 288
+  },
+  "thresholds": {
+    "low_voltage_reference": 220.0,
+    "watch_reference": 225.0,
+    "nominal_reference": 230.0,
+    "high_voltage_reference": 235.0
+  },
+  "prediction_summary": {
+    "test_mean_pred": 234.94301870134143,
+    "test_min_pred": 230.4356689453125,
+    "test_max_pred": 238.1810302734375,
+    "test_mean_obs": 234.96673611111112,
+    "mcbn_95_lower_mean": 234.24336538314816,
+    "mcbn_95_upper_mean": 235.65512381129793,
+    "mcbn_50_lower_mean": 234.7710175646676,
+    "mcbn_50_upper_mean": 235.1135739352968,
+    "cubn_95_lower_mean": 233.89084279802105,
+    "cubn_95_upper_mean": 235.99519460466178,
+    "q_hat": 1.0521759033203182
+  },
+  "performance_metrics": {
+    "logscore": -0.254114236983393,
+    "nll": 0.254114236983393,
+    "crps": 0.17541393092133484,
+    "coverage_mcbn_95": 95.13888888888889,
+    "piw_mcbn_95": 1.4117584281497535,
+    "coverage_mcbn_50": 51.736111111111114,
+    "piw_mcbn_50": 0.34255637062920463,
+    "coverage_cubn_95": 98.61111111111111,
+    "piw_cubn_95": 2.1043518066406364
+  },
+  "indicator_summary": {
+    "risk_level": "Critical",
+    "current_state": "voltage is unstable with stable recent behavior",
+    "stability": "unstable",
+    "trend": "stable",
+    "error_trend": "worsening",
+    "persistence_level": "high",
+    "uncertainty_level": "medium"
+  },
+  "evidence": {
+    "recent_vs_overall": {
+      "recent_mean_obs": 234.46068965517244,
+      "overall_mean_obs": 234.96673611111112,
+      "recent_std_obs": 1.9310581895096526,
+      "overall_std_obs": 1.7564114021766044,
+      "recent_vs_base_obs_delta_pct": -0.26953356248117344,
+      "recent_vs_base_error_delta_pct": 16.153949243762778,
+      "recent_vs_base_uncertainty_delta_pct": -8.612004584374201
+    },
+    "voltage_risk_stats_test_obs": {
+      "below_220_ratio_percent": 0.0,
+      "below_225_ratio_percent": 0.0,
+      "above_235_ratio_percent": 50.69444444444444
+    },
+    "error_summary": {
+      "mae_mean": 0.2119508107503258,
+      "mae_recent": 0.23843249090786758,
+      "max_abs_error": 2.107187500000009,
+      "p95_abs_error": 0.5973652343750024
+    },
+    "uncertainty_summary": {
+      "mcbn_width95_mean": 1.4117584281497535,
+      "mcbn_width50_mean": 0.34255637062920463,
+      "cubn_width95_mean": 2.1043518066406364,
+      "mcbn_width95_recent_mean": 1.3129490161764201
+    }
+  },
+  "top_abnormal_intervals": [
+    {
+      "start_time": "2023-01-02T20:52:00.000000000",
+      "end_time": "2023-01-02T21:13:00.000000000",
+      "length": 22,
+      "mean_score": 7.71181818181818,
+      "max_score": 8.110000000000014
+    },
+    {
+      "start_time": "2023-01-02T20:37:00.000000000",
+      "end_time": "2023-01-02T20:39:00.000000000",
+      "length": 3,
+      "mean_score": 7.5766666666666636,
+      "max_score": 7.689999999999998
+    }
+  ],
+  "llm_evidence_packet": {
+    "key_findings": [
+      "Voltage below 225V occurs in 0.00% of the test period.",
+      "Voltage above 235V occurs in 50.69% of the test period.",
+      "Recent voltage behavior is stable and overall stability is unstable.",
+      "Risk level is classified as Critical."
+    ],
+    "operational_meaning": [
+      "Voltage should be interpreted mainly as an electrical stability indicator.",
+      "Repeated low-voltage or high-voltage excursions strengthen concern about electrical instability.",
+      "Voltage abnormality becomes more important when combined with anomaly or power-factor degradation."
+    ]
+  }
+}

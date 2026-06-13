@@ -1,0 +1,21 @@
+Risk is classified into four levels: Normal, Warning, Risk, and Critical.
+
+Normal:
+Stable signals with no meaningful abnormal pattern.
+
+Warning:
+Weak or intermittent abnormality (e.g., slight anomaly increase, low-frequency threshold violations around 3–5%).
+
+Risk:
+Clear abnormality with repeated or increasing pattern (e.g., threshold violations above ~5–10% or multi-variable agreement).
+
+Critical:
+Strong and persistent abnormality (e.g., continuous instability, high anomaly score, or multi-module agreement above ~10%).
+
+Risk classification should be based on:
+- magnitude of deviation,
+- persistence over time,
+- consistency across variables or modules,
+- uncertainty of the model output.
+
+Anomaly scores represent deviation from normal patterns, not direct identification of specific faults.

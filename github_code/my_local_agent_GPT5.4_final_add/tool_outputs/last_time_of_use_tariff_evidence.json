@@ -1,0 +1,261 @@
+{
+  "tool_name": "calculate_time_of_use_tariff_from_raw_data",
+  "status": "success",
+  "calculation_scope": "original_schedule_only",
+  "data_path": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\시간대별 요금 비교\\DS_1 month_raw.csv",
+  "detected_columns": {
+    "timestamp_col": "시간",
+    "cumulative_energy_col": "undefined(유효전력량계 (0.1kwh))",
+    "energy_unit_multiplier_applied": 1.0
+  },
+  "tariff_assumption": {
+    "tariff_name": "KEPCO Industrial Power (B), High-voltage A, Option I",
+    "tariff_name_kr": "산업용 전력(을), 고압A, 선택Ⅰ",
+    "basic_charge_KRW_per_kW": 6200,
+    "seasons": {
+      "summer": {
+        "months": [
+          7,
+          8
+        ],
+        "name_kr": "여름철"
+      },
+      "spring_fall": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10
+        ],
+        "name_kr": "봄·가을철"
+      },
+      "winter": {
+        "months": [
+          11,
+          12,
+          1,
+          2
+        ],
+        "name_kr": "겨울철"
+      }
+    },
+    "rates_KRW_per_kWh": {
+      "summer": {
+        "off_peak": 58.4,
+        "mid_load": 83.9,
+        "peak_load": 112.4
+      },
+      "spring_fall": {
+        "off_peak": 58.4,
+        "mid_load": 63.1,
+        "peak_load": 78.9
+      },
+      "winter": {
+        "off_peak": 65.3,
+        "mid_load": 82.4,
+        "peak_load": 105.7
+      }
+    },
+    "normalized_weights": {
+      "summer": {
+        "off_peak": 1.0,
+        "mid_load": 1.437,
+        "peak_load": 1.925
+      },
+      "spring_fall": {
+        "off_peak": 1.0,
+        "mid_load": 1.08,
+        "peak_load": 1.351
+      },
+      "winter": {
+        "off_peak": 1.0,
+        "mid_load": 1.262,
+        "peak_load": 1.619
+      }
+    }
+  },
+  "rate_mode": "KRW_per_kWh",
+  "apply_saturday_rule": true,
+  "public_holiday_rule": "not_applied_in_this_test; provide holiday calendar if needed",
+  "data_quality": {
+    "valid_interval_count": 2215,
+    "negative_diff_count_treated_as_reset_or_invalid": 2,
+    "energy_unit_note": "If source column contains (0.1kwh), interval energy was multiplied by 0.1. Change AUTO_ENERGY_UNIT_MULTIPLIER if your raw value is already kWh.",
+    "first_timestamp": "2026-04-01 00:20:00",
+    "last_timestamp": "2026-05-01 23:40:00"
+  },
+  "summary": {
+    "total_interval_energy_kWh": 675.1,
+    "total_time_of_use_energy_charge_KRW": 45729.43,
+    "total_time_of_use_energy_charge": 45729.43,
+    "average_energy_charge_rate_KRW_per_kWh": 67.74,
+    "energy_charge_scope_note": "Energy charge only. Basic charge, demand charge, VAT, fund surcharge, and public holiday correction are not included in this first test.",
+    "energy_by_load_period_kWh": {
+      "off_peak": 95.0,
+      "mid_load": 353.7,
+      "peak_load": 226.4
+    },
+    "energy_share_by_load_period_percent": {
+      "off_peak": 14.07,
+      "mid_load": 52.39,
+      "peak_load": 33.54
+    },
+    "cost_by_load_period_KRW": {
+      "off_peak": 5548.0,
+      "mid_load": 22318.47,
+      "peak_load": 17862.96
+    },
+    "cost_by_load_period": {
+      "off_peak": 5548.0,
+      "mid_load": 22318.47,
+      "peak_load": 17862.96
+    },
+    "cost_share_by_load_period_percent": {
+      "off_peak": 12.13,
+      "mid_load": 48.81,
+      "peak_load": 39.06
+    },
+    "interval_count_by_load_period": {
+      "off_peak": 928,
+      "mid_load": 886,
+      "peak_load": 401
+    },
+    "peak_load_energy_kWh": 226.4,
+    "mid_load_energy_kWh": 353.7,
+    "off_peak_energy_kWh": 95.0,
+    "peak_load_energy_ratio": 0.335358,
+    "mid_load_energy_ratio": 0.523922,
+    "off_peak_energy_ratio": 0.14072
+  },
+  "by_load_period": [
+    {
+      "load_period": "mid_load",
+      "interval_count": 886,
+      "energy_kWh": 353.7,
+      "cost": 22318.47,
+      "energy_ratio": 0.5239,
+      "cost_ratio": 0.4881,
+      "energy_share_percent": 52.3922,
+      "cost_share_percent": 48.8055
+    },
+    {
+      "load_period": "off_peak",
+      "interval_count": 928,
+      "energy_kWh": 95.0,
+      "cost": 5548.0,
+      "energy_ratio": 0.1407,
+      "cost_ratio": 0.1213,
+      "energy_share_percent": 14.072,
+      "cost_share_percent": 12.1322
+    },
+    {
+      "load_period": "peak_load",
+      "interval_count": 401,
+      "energy_kWh": 226.4,
+      "cost": 17862.96,
+      "energy_ratio": 0.3354,
+      "cost_ratio": 0.3906,
+      "energy_share_percent": 33.5358,
+      "cost_share_percent": 39.0623
+    }
+  ],
+  "by_season_and_load_period": [
+    {
+      "season": "spring_fall",
+      "load_period": "mid_load",
+      "interval_count": 886,
+      "energy_kWh": 353.7,
+      "cost": 22318.47,
+      "energy_ratio": 0.5239,
+      "cost_ratio": 0.4881,
+      "energy_share_percent": 52.3922,
+      "cost_share_percent": 48.8055
+    },
+    {
+      "season": "spring_fall",
+      "load_period": "off_peak",
+      "interval_count": 928,
+      "energy_kWh": 95.0,
+      "cost": 5548.0,
+      "energy_ratio": 0.1407,
+      "cost_ratio": 0.1213,
+      "energy_share_percent": 14.072,
+      "cost_share_percent": 12.1322
+    },
+    {
+      "season": "spring_fall",
+      "load_period": "peak_load",
+      "interval_count": 401,
+      "energy_kWh": 226.4,
+      "cost": 17862.96,
+      "energy_ratio": 0.3354,
+      "cost_ratio": 0.3906,
+      "energy_share_percent": 33.5358,
+      "cost_share_percent": 39.0623
+    }
+  ],
+  "by_month": [
+    {
+      "month": "2026-04",
+      "energy_kWh": 675.1,
+      "cost": 45729.43,
+      "interval_count": 2143
+    },
+    {
+      "month": "2026-05",
+      "energy_kWh": 0.0,
+      "cost": 0.0,
+      "interval_count": 72
+    }
+  ],
+  "llm_evidence_packet": {
+    "direct_evidence": [
+      "Interval energy was calculated by differencing cumulative active energy.",
+      "Each timestamp was assigned to off-peak, mid-load, or peak-load periods according to KEPCO time-of-use rules.",
+      "This tool output represents deterministic numerical evidence for the original schedule only."
+    ],
+    "interpretation_boundary": [
+      "This result does not yet include virtual schedule shifting.",
+      "Cost-aware intervention requires a separate rescheduling function that moves selected intervals to lower-tariff periods.",
+      "Basic charge and demand charge are not optimized in this first tool test."
+    ]
+  },
+  "concise_tool_summary_for_llm": {
+    "status": "success",
+    "calculation_scope": "original_schedule_only",
+    "tariff_assumption_kr": "산업용 전력(을), 고압A, 선택Ⅰ",
+    "analysis_period": {
+      "first_timestamp": "2026-04-01 00:20:00",
+      "last_timestamp": "2026-05-01 23:40:00"
+    },
+    "valid_interval_count": 2215,
+    "total_interval_energy_kWh": 675.1,
+    "total_time_of_use_energy_charge_KRW": 45729.43,
+    "average_energy_charge_rate_KRW_per_kWh": 67.74,
+    "energy_charge_scope_note": "Energy charge only. Basic charge, demand charge, VAT, fund surcharge, and public holiday correction are not included in this first test.",
+    "energy_by_load_period_kWh": {
+      "off_peak": 95.0,
+      "mid_load": 353.7,
+      "peak_load": 226.4
+    },
+    "energy_share_by_load_period_percent": {
+      "off_peak": 14.07,
+      "mid_load": 52.39,
+      "peak_load": 33.54
+    },
+    "cost_by_load_period": {
+      "off_peak": 5548.0,
+      "mid_load": 22318.47,
+      "peak_load": 17862.96
+    },
+    "cost_share_by_load_period_percent": {
+      "off_peak": 12.13,
+      "mid_load": 48.81,
+      "peak_load": 39.06
+    },
+    "public_holiday_rule": "not_applied_in_this_test; provide holiday calendar if needed",
+    "apply_saturday_rule": true
+  }
+}

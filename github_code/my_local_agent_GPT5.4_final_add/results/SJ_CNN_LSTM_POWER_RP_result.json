@@ -1,0 +1,85 @@
+{
+  "company": "SJ",
+  "model_name": "CNN-LSTM",
+  "task_name": "POWER_NOWCAST",
+  "target": "RP",
+  "source_csv": "C:\\Users\\user\\Desktop\\학부연구생\\내 논문\\CNC\\전력 Data 관련\\V2\\data\\SJ.csv",
+  "saved_at": "2026-03-25 18:01:48",
+  "time_info": {
+    "time_start": "2023-07-14 08:30:00",
+    "time_end": "2023-07-14 17:40:00",
+    "num_points": 56
+  },
+  "metrics": {
+    "MAE": 0.1307242214679718,
+    "RMSE": 0.17320837080478668,
+    "NRMSE": 4.5689361286349595e-05,
+    "MAPE_percent": 0.020993361249566078
+  },
+  "indicator_summary": {
+    "risk_level": "Critical",
+    "current_state": "RP behavior is increasing with improving prediction error",
+    "trend": "increasing",
+    "error_trend": "improving",
+    "persistence_level": "medium",
+    "uncertainty_level": "low"
+  },
+  "prediction_summary": {
+    "y_true_mean": 2827.928466796875,
+    "y_true_min": 245.0,
+    "y_true_max": 4036.0,
+    "y_pred_mean": 2827.879638671875,
+    "y_pred_min": 245.21969604492188,
+    "y_pred_max": 4036.01806640625,
+    "error_mean": 0.0488826222717762,
+    "error_std": 0.1661674678325653,
+    "error_min": -0.485595703125,
+    "error_max": 0.427734375
+  },
+  "evidence": {
+    "recent_vs_base": {
+      "recent_mean_true": 3048.5,
+      "base_mean_true": 2767.772705078125,
+      "recent_mean_pred": 3048.436767578125,
+      "base_mean_pred": 2767.727783203125,
+      "recent_vs_base_true_delta_pct": 10.142714913179143,
+      "recent_vs_base_pred_delta_pct": 10.14221796224186,
+      "recent_vs_base_error_delta_pct": -41.23230915053827
+    },
+    "error_summary": {
+      "overall_mae": 0.1307242214679718,
+      "recent_mae": 0.0842692032456398,
+      "p90_abs_error": 0.3059539794921875,
+      "p95_abs_error": 0.3701324462890625,
+      "max_abs_error": 0.485595703125
+    },
+    "spike_summary": {
+      "spike_ratio_pct": 10.714285714285714,
+      "max_consecutive_spikes": 4
+    }
+  },
+  "top_error_intervals": [
+    {
+      "start_time": "2023-07-14 13:00:00",
+      "end_time": "2023-07-14 13:30:00",
+      "length": 4,
+      "mean_abs_error": 0.38034820556640625,
+      "max_abs_error": 0.427734375,
+      "mean_true": 935.0,
+      "mean_pred": 934.61962890625
+    }
+  ],
+  "llm_evidence_packet": {
+    "key_findings": [
+      "Recent RP trend is increasing.",
+      "Prediction error trend is improving.",
+      "Top 10% error spike ratio is 10.71%.",
+      "Risk level is classified as Critical."
+    ],
+    "operational_meaning": [
+      "Reactive power should be interpreted mainly as an electrical burden indicator.",
+      "A sustained increase in RP may indicate less efficient electrical behavior or altered operating condition.",
+      "Prediction error or repeated deviation peaks suggest reduced predictability of current operating behavior."
+    ]
+  }
+}
